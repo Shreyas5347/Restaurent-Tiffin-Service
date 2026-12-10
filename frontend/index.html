@@ -72,6 +72,19 @@
             color: var(--accent);
             text-decoration: none;
             font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo-img {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #FFF8F0;
+            padding: 3px;
+            object-fit: contain;
+            box-shadow: 0 2px 8px rgba(245, 166, 35, 0.25);
         }
 
         .nav-links {
@@ -197,17 +210,24 @@
         }
 
         .hero-badge {
-            width: 110px;
-            height: 110px;
-            background: linear-gradient(135deg, #F5A623, #E89419);
+            width: 116px;
+            height: 116px;
+            background: #FFF8F0;
+            border: 3px solid var(--accent);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
+            padding: 16px;
             margin: 0 auto 28px;
             position: relative;
-            box-shadow: 0 0 0 12px rgba(245, 166, 35, 0.15), 0 0 0 24px rgba(245, 166, 35, 0.08);
+            box-shadow: 0 0 0 12px rgba(245, 166, 35, 0.16), 0 0 0 24px rgba(245, 166, 35, 0.08), 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
 
         .hero h1 {
@@ -1440,7 +1460,7 @@
 
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="#" class="nav-logo" onclick="showPage('home'); return false;">🍛 Apu's Kitchen</a>
+        <a href="#" class="nav-logo" onclick="showPage('home'); return false;"><img src="/logo.png" alt="Apu's Kitchen Logo" class="nav-logo-img"><span>Apu's Kitchen</span></a>
         <div id="nav-shop-status" class="shop-status-pill open" title="Ordering Status">
             <span class="status-dot"></span>
             <span id="nav-shop-status-text">Open: 10 AM - 2 PM</span>
@@ -1546,7 +1566,7 @@
         <section class="hero">
             <div class="hero-dots"></div>
             <div class="hero-content">
-                <div class="hero-badge">🍛</div>
+                <div class="hero-badge"><img src="/logo.png" alt="Apu's Kitchen Symbol" class="hero-logo-img"></div>
                 <h1><span class="line1">Ghar Ka Khana,</span><span class="line2">Dil Se Banaya</span></h1>
                 <p>Fresh homestyle tiffin & restaurant meals delivered to your door — lovingly cooked every day with
                     traditional recipes & pure ingredients.</p>
@@ -1861,40 +1881,71 @@
         // Map common dish names to emoji icons
         function getMenuIcon(name) {
             const n = (name || '').toLowerCase();
-            if (n.includes('tiffin'))    return '🍱';
             if (n.includes('thali'))     return '🍽️';
-            if (n.includes('dal'))       return '🥣';
+            if (n.includes('pulav'))     return '🍚';
+            if (n.includes('paratha') || n.includes('thalipeeth')) return '🫓';
             if (n.includes('paneer'))    return '🧈';
-            if (n.includes('aloo') || n.includes('potato')) return '🥔';
-            if (n.includes('chole') || n.includes('chickpea')) return '🍛';
-            if (n.includes('sabzi') || n.includes('veg')) return '🥗';
-            if (n.includes('rice') || n.includes('jeera') || n.includes('khichdi')) return '🍚';
-            if (n.includes('roti') || n.includes('chapati')) return '🫓';
-            if (n.includes('paratha'))   return '🥞';
-            if (n.includes('poha'))      return '🥣';
-            if (n.includes('upma'))      return '🍲';
-            if (n.includes('raita'))     return '🥛';
+            if (n.includes('egg') || n.includes('omelette')) return '🍳';
+            if (n.includes('chicken'))   return '🍗';
+            if (n.includes('surmai') || n.includes('bombil')) return '🐟';
+            if (n.includes('prawns'))    return '🦐';
+            if (n.includes('masur') || n.includes('bhendi') || n.includes('पिठलं')) return '🥗';
             return '🍛';
         }
 
         function loadFallbackMenu() {
             menuItems = [
-                { name: "Full Tiffin",     desc: "Dal + Sabzi + 4 Roti + Rice + Salad",                    price: 150, cat: "tiffin", icon: "🍱", type: "veg", available: true  },
-                { name: "Half Tiffin",     desc: "Dal + Sabzi + 2 Roti + Rice",                            price: 90,  cat: "tiffin", icon: "🥡", type: "veg", available: true  },
-                { name: "Premium Thali",   desc: "Dal Makhani + Paneer + 4 Roti + Rice + Raita + Sweet",  price: 200, cat: "tiffin", icon: "🍽️", type: "veg", available: true },
-                { name: "Dal Tadka",       desc: "Yellow lentils tempered with garlic, cumin & ghee",      price: 80,  cat: "sabzi",  icon: "🥣", type: "veg", available: true  },
-                { name: "Paneer Masala",   desc: "Soft cottage cheese in rich tomato gravy",               price: 110, cat: "sabzi",  icon: "🧈", type: "veg", available: true  },
-                { name: "Aloo Gobhi",      desc: "Potato & cauliflower dry sabzi",                         price: 75,  cat: "sabzi",  icon: "🥔", type: "veg", available: true  },
-                { name: "Chole",           desc: "Spicy chickpeas in onion-tomato gravy",                  price: 90,  cat: "sabzi",  icon: "🍛", type: "veg", available: true  },
-                { name: "Mix Sabzi",       desc: "Seasonal mixed vegetables",                              price: 75,  cat: "sabzi",  icon: "🥗", type: "veg", available: false },
-                { name: "Jeera Rice",      desc: "Fragrant basmati rice with cumin & ghee",                price: 70,  cat: "rice",   icon: "🍚", type: "veg", available: true  },
-                { name: "Khichdi",         desc: "Rice & lentils comfort bowl with ghee",                  price: 90,  cat: "rice",   icon: "🍲", type: "veg", available: true  },
-                { name: "Roti (4 pcs)",    desc: "Fresh whole wheat rotis",                                price: 40,  cat: "rice",   icon: "🫓", type: "veg", available: true  },
-                { name: "Paratha (2 pcs)", desc: "Flaky layered parathas",                                 price: 60,  cat: "rice",   icon: "🥞", type: "veg", available: true  },
-                { name: "Steamed Rice",    desc: "Plain fluffy steamed rice",                              price: 50,  cat: "rice",   icon: "🍚", type: "veg", available: true  },
-                { name: "Poha",            desc: "Flattened rice with peanuts & spices",                   price: 50,  cat: "snacks", icon: "🥣", type: "veg", available: true  },
-                { name: "Upma",            desc: "Semolina savoury breakfast",                             price: 55,  cat: "snacks", icon: "🍲", type: "veg", available: true  },
-                { name: "Raita",           desc: "Yogurt with cucumber & spices",                          price: 40,  cat: "snacks", icon: "🥣", type: "veg", available: true  },
+                // VEG SABJI
+                { id: 101, name: "Akha Masur", desc: "Homestyle whole red lentil curry", price: 60, cat: "veg-sabji", icon: "🥗", type: "veg", available: true },
+                { id: 102, name: "Bhendi Fry", desc: "Crispy spiced okra stir-fry", price: 60, cat: "veg-sabji", icon: "🥗", type: "veg", available: true },
+                { id: 103, name: "Mutter Paneer", desc: "Green peas & cottage cheese curry", price: 80, cat: "veg-sabji", icon: "🧈", type: "veg", available: true },
+                { id: 104, name: "पिठलं (Pithla)", desc: "Traditional Maharashtrian gram flour curry", price: 60, cat: "veg-sabji", icon: "🍛", type: "veg", available: true },
+
+                // TAWA PULAV
+                { id: 201, name: "Veg Pulav", desc: "Aromatic tawa-tossed vegetable pulav", price: 120, cat: "tawa-pulav", icon: "🍚", type: "veg", available: true },
+                { id: 202, name: "Paneer Pulav", desc: "Spiced tawa pulav with soft paneer cubes", price: 180, cat: "tawa-pulav", icon: "🍚", type: "veg", available: true },
+                { id: 203, name: "Egg Pulav", desc: "Flavorful tawa pulav with egg", price: 150, cat: "tawa-pulav", icon: "🍳", type: "nonveg", available: true },
+                { id: 204, name: "Chicken Pulav", desc: "Rich tawa pulav with tender chicken", price: 200, cat: "tawa-pulav", icon: "🍗", type: "nonveg", available: true },
+                { id: 205, name: "Prawns Pulav", desc: "Coastal-style tawa pulav with prawns", price: 250, cat: "tawa-pulav", icon: "🦐", type: "nonveg", available: true },
+
+                // PANEER SPECIAL
+                { id: 301, name: "Paneer Bhurji", desc: "Scrambled cottage cheese with onions & spices", price: 120, cat: "paneer-special", icon: "🧈", type: "veg", available: true },
+                { id: 302, name: "Paneer Masala", desc: "Soft paneer in rich homestyle masala gravy", price: 160, cat: "paneer-special", icon: "🧈", type: "veg", available: true },
+                { id: 303, name: "Paneer Tikka Masala", desc: "Char-grilled paneer tikka in creamy tomato gravy", price: 200, cat: "paneer-special", icon: "🧈", type: "veg", available: true },
+
+                // EGG & CHICKEN
+                { id: 401, name: "Omelette", desc: "2 Eggs", price: 70, cat: "egg-chicken", icon: "🍳", type: "nonveg", available: true },
+                { id: 402, name: "Egg Bhurji", desc: "2 Eggs", price: 80, cat: "egg-chicken", icon: "🍳", type: "nonveg", available: true },
+                { id: 403, name: "Egg Curry", desc: "2 Eggs", price: 120, cat: "egg-chicken", icon: "🍳", type: "nonveg", available: true },
+                { id: 404, name: "Chicken Masala (Half)", desc: "3 Pc", price: 130, cat: "egg-chicken", icon: "🍗", type: "nonveg", available: true },
+                { id: 405, name: "Chicken Masala (Full)", desc: "6 Pc", price: 220, cat: "egg-chicken", icon: "🍗", type: "nonveg", available: true },
+                { id: 406, name: "Chicken Sukkha (Half)", desc: "4 Pc", price: 150, cat: "egg-chicken", icon: "🍗", type: "nonveg", available: true },
+                { id: 407, name: "Chicken Sukkha (Full)", desc: "6-7 Pc", price: 280, cat: "egg-chicken", icon: "🍗", type: "nonveg", available: true },
+
+                // PARATHAS
+                { id: 501, name: "Aloo Paratha", desc: "Stuffed spiced potato flatbread", price: 60, cat: "parathas", icon: "🫓", type: "veg", available: true },
+                { id: 502, name: "Chicken Paratha", desc: "Stuffed spiced minced chicken flatbread", price: 130, cat: "parathas", icon: "🫓", type: "nonveg", available: true },
+                { id: 503, name: "Cheese Paratha", desc: "Melted cheese stuffed paratha", price: 100, cat: "parathas", icon: "🫓", type: "veg", available: true },
+                { id: 504, name: "Paneer Paratha", desc: "Spiced cottage cheese stuffed paratha", price: 100, cat: "parathas", icon: "🫓", type: "veg", available: true },
+                { id: 505, name: "Thalipeeth", desc: "Traditional multigrain savoury flatbread", price: 40, cat: "parathas", icon: "🫓", type: "veg", available: true },
+
+                // SEA-FOOD
+                { id: 601, name: "Surmai Curry", desc: "1 Small Pc", price: 220, cat: "sea-food", icon: "🐟", type: "nonveg", available: true },
+                { id: 602, name: "Surmai Tawa Fry", desc: "Crispy coastal pan-fried kingfish", price: 0, priceLabel: "APS", cat: "sea-food", icon: "🐟", type: "nonveg", available: true },
+                { id: 603, name: "Bombil Curry", desc: "2 Pc", price: 200, cat: "sea-food", icon: "🐟", type: "nonveg", available: true },
+                { id: 604, name: "Bombil Tawa Fry", desc: "4 Pc", price: 200, cat: "sea-food", icon: "🐟", type: "nonveg", available: true },
+                { id: 605, name: "Prawns Curry", desc: "7 Pc", price: 280, cat: "sea-food", icon: "🦐", type: "nonveg", available: true },
+                { id: 606, name: "Prawns Tawa Fry", desc: "12 Pc", price: 400, cat: "sea-food", icon: "🦐", type: "nonveg", available: true },
+                { id: 607, name: "Prawns Sukkha", desc: "8 Pc", price: 320, cat: "sea-food", icon: "🦐", type: "nonveg", available: true },
+
+                // THALI
+                { id: 701, name: "Veg Thali", desc: "Complete homestyle vegetarian meal", price: 130, cat: "thali", icon: "🍽️", type: "veg", available: true },
+                { id: 702, name: "Egg Thali", desc: "Complete meal with egg curry", price: 180, cat: "thali", icon: "🍽️", type: "nonveg", available: true },
+                { id: 703, name: "Chicken Thali", desc: "Complete meal with chicken curry", price: 200, cat: "thali", icon: "🍽️", type: "nonveg", available: true },
+                { id: 704, name: "Chicken Deluxe Thali", desc: "Special deluxe chicken thali", price: 280, cat: "thali", icon: "🍽️", type: "nonveg", available: true },
+                { id: 705, name: "Bombil Thali", desc: "Complete coastal meal with bombil", price: 300, cat: "thali", icon: "🍽️", type: "nonveg", available: true },
+                { id: 706, name: "Surmai Thali", desc: "Complete coastal meal with surmai", price: 400, cat: "thali", icon: "🍽️", type: "nonveg", available: true },
+                { id: 707, name: "Prawns Thali", desc: "Complete coastal meal with prawns", price: 450, cat: "thali", icon: "🍽️", type: "nonveg", available: true }
             ];
             console.log('Loaded fallback menu items');
             renderMenu();
@@ -2018,11 +2069,14 @@
 
         function useFallbackCategories() {
             filters = [
-                { key: 'all',    label: 'All Items',     icon: '🍽️' },
-                { key: 'tiffin', label: 'Tiffin Combos', icon: '🍱' },
-                { key: 'sabzi',  label: 'Sabzi & Curry', icon: '🍛' },
-                { key: 'rice',   label: 'Rice & Roti',   icon: '🍚' },
-                { key: 'snacks', label: 'Snacks',         icon: '🥣' },
+                { key: 'all',            label: 'All Items',      icon: '🍽️' },
+                { key: 'veg-sabji',      label: 'Veg Sabji',      icon: '🌿' },
+                { key: 'tawa-pulav',     label: 'Tawa Pulav',     icon: '🍚' },
+                { key: 'paneer-special', label: 'Paneer Special', icon: '🧈' },
+                { key: 'egg-chicken',    label: 'Egg & Chicken',  icon: '🍗' },
+                { key: 'parathas',       label: 'Parathas',       icon: '🫓' },
+                { key: 'sea-food',       label: 'Sea-Food',       icon: '🐟' },
+                { key: 'thali',          label: 'Thali',          icon: '🍱' },
             ];
         }
 
@@ -2108,6 +2162,7 @@
 
             container.innerHTML = items.map(item => {
                 const avail = isAvailable(item.available);
+                const priceText = item.priceLabel ? item.priceLabel : `₹${item.price}`;
                 return `<div class="menu-item${avail ? '' : ' unavailable'}">
                     <div class="menu-icon-box ${item.type}">${item.icon}</div>
                     <div class="menu-dot ${item.type}"></div>
@@ -2115,9 +2170,11 @@
                         <h4>${item.name}</h4>
                         <p>${item.desc}</p>
                     </div>
-                    <span class="menu-price">₹${item.price}</span>
+                    <span class="menu-price">${priceText}</span>
                     ${avail
-                        ? `<button class="btn-small" onclick="addToCart({id: ${item.id || 'null'}, name: '${item.name}', price: ${item.price}, icon: '${item.icon}'})">Add to Cart</button>`
+                        ? (item.priceLabel === 'APS'
+                            ? `<span class="unavailable-badge" style="background:rgba(245,166,35,0.15);color:#B65A1D;">As Per Size</span>`
+                            : `<button class="btn-small" onclick="addToCart({id: ${item.id || 'null'}, name: '${item.name}', price: ${item.price}, icon: '${item.icon}'})">Add to Cart</button>`)
                         : `<span class="unavailable-badge">⛔ Not Available</span>`
                     }
                 </div>`;
